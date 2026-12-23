@@ -1,6 +1,6 @@
 # Marco al MIT
 
-Página de recaudación de Marco Santino Amado para Reality Hack at MIT 2027. Se publica en GitHub Pages desde la raíz de la rama `main`. Usa HTML, CSS y JavaScript sin compilación ni dependencias.
+Página del viaje de Marco Santino Amado para Reality Hack at MIT 2027. El sitio público es https://marcooa22.github.io/marco-al-mit/. Se publica en GitHub Pages desde la raíz de la rama `main`. Usa HTML, CSS y JavaScript sin compilación ni dependencias.
 
 ## Actualizar el avance
 

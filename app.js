@@ -69,7 +69,7 @@ function moveTo(target) {
 }
 
 function cutoffLabel(updatedAt) {
-  return `Último corte: ${lastUpdateFormat.format(new Date(updatedAt))} (hora argentina).`;
+  return `Última actualización: ${lastUpdateFormat.format(new Date(updatedAt))} (hora argentina).`;
 }
 
 function renderSnapshot(snapshot) {
@@ -79,7 +79,7 @@ function renderSnapshot(snapshot) {
   moveTo(progressPercent);
   const note = updatedAt
     ? cutoffLabel(updatedAt)
-    : 'Todavía no hay un corte de aportes confirmado.';
+    : 'Todavía no hay novedades registradas.';
   if ($('updated').textContent !== note) $('updated').textContent = note;
 }
 
@@ -130,25 +130,7 @@ async function copyText(text) {
   }
 }
 
-const copyButton = $('copy');
 const shareButton = $('share');
-copyButton.addEventListener('click', async () => {
-  const alias = $('alias').textContent.trim();
-  if (await copyText(alias)) {
-    notify('Alias copiado.');
-    return;
-  }
-
-  const range = document.createRange();
-  range.selectNodeContents($('alias'));
-  const selection = window.getSelection();
-  if (selection) {
-    selection.removeAllRanges();
-    selection.addRange(range);
-  }
-  notify(`Podés copiar el alias manualmente: ${alias}`);
-});
-
 shareButton.addEventListener('click', async () => {
   const url = new URL('./', location.href).href;
   const text = 'Soy Marco Amado. Me aceptaron en Reality Hack at MIT. Acá podés conocer mi historia y acompañarme a hacer posible el viaje.';
@@ -166,7 +148,6 @@ shareButton.addEventListener('click', async () => {
     : 'Podés compartir la dirección desde tu navegador.');
 });
 
-copyButton.hidden = false;
 shareButton.hidden = false;
 setStatus('loading', 'Consultando');
 position(0);
